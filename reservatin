@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Délice Restaurant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>Le Délice Restaurant</h1>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#menu">Menu</a>
+            <a href="#reservation">Reservation</a>
+        </nav>
+    </header>
+
+    <!-- Home -->
+    <section id="home">
+        <h2>Welcome to Le Délice</h2>
+        <p>Enjoy delicious food and a wonderful dining experience.</p>
+        <a href="#reservation">Book a Table</a>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+        <h2>About Us</h2>
+        <p>
+            Le Délice is a restaurant offering delicious meals
+            made with fresh ingredients.
+        </p>
+    </section>
+
+    <!-- Menu -->
+    <section id="menu">
+        <h2>Our Menu</h2>
+
+        <div>
+            <h3>Pizza Margherita</h3>
+            <p>Tomato, mozzarella and basil</p>
+            <p>Price: 16 TND</p>
+        </div>
+
+        <div>
+            <h3>Pasta Primavera</h3>
+            <p>Pasta with fresh vegetables</p>
+            <p>Price: 18 TND</p>
+        </div>
+
+        <div>
+            <h3>Garden Salad</h3>
+            <p>Fresh seasonal vegetables</p>
+            <p>Price: 12 TND</p>
+        </div>
+    </section>
+    <!-- Reservation -->
+    <section id="reservation">
+        <h2>Make a Reservation</h2>
+
+        <form action="#" method="post">
+
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" name="name"
+                   placeholder="Enter your name" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email"
+                   placeholder="Enter your email" required>
+
+            <label for="date">Reservation Date:</label>
+            <input type="date" id="date" name="date" required>
+
+            <label for="time">Reservation Time:</label>
+            <input type="time" id="time" name="time" required>
+
+            <label for="guests">Number of Guests:</label>
+            <select id="guests" name="guests" required>
+                <option value="">Choose number</option>
+                <option value="1">1 Guest</option>
+                <option value="2">2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+                <option value="5">5 Guests</option>
+                <option value="6">6 Guests</option>
+            </select>
+            <button type="submit">Book Now</button>
+
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+
+        <p>© 2026 Le Délice Restaurant</p>
+    </footer>
+
+</body>
+</html>
+
+
+<?php
+$message = "";
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+
+    $name = htmlspecialchars(trim($_POST["name"] ?? ""));
+    $email = htmlspecialchars(trim($_POST["email"] ?? ""));
+    $date = htmlspecialchars(trim($_POST["date"] ?? ""));
+    $time = htmlspecialchars(trim($_POST["time"] ?? ""));
+    $guests = (int)($_POST["guests"] ?? 0);
+
+    if (
+        $name !== "" &&
+        $email !== "" &&
+        $date !== "" &&
+        $time !== "" &&
+        $guests > 0
+    ) {
+        $message = "Thank you, " . $name .
+                   "! Your reservation request has been received.";
+    } else {
+        $message = "Please complete all fields correctly.";
+    }
+}
+?>const dateInput = document.getElementById("date");
+
+if (dateInput) {
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
+
+    dateInput.min = `${year}-${month}-${day}`;
+}
+
+// Reservation form validation
+const reservationForm = document.querySelector("form");
+
+if (reservationForm) {
+    reservationForm.addEventListener("submit", function (event) {
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const date = document.getElementById("date").value;
+        const time = document.getElementById("time").value;
+        const guests = document.getElementById("guests").value;
+
+        if (!name || !email || !date || !time || !guests) {
+            event.preventDefault();
+            alert("Please complete all the reservation fields.");
+            return;
+        }
+
+        alert("Your reservation request form is ready!");
+    });
+}* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fffaf4;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Header */
+header {
+    background-color: #3b2418;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    color: #f4c27a;
+    font-size: 26px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #f4c27a;
+}
+
+/* Sections */
+section {
+    padding: 60px 10%;
+    text-align: center;
+}
+
+section h2 {
+    color: #8b4513;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+/* Home */
+#home {
+    background: linear-gradient(
+        rgba(0, 0, 0, 0.55),
+        rgba(0, 0, 0, 0.55)
+    ),
+    url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1500&q=80");
+
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 120px 10%;
+}
+
+#home h2 {
+    color: white;
+    font-size: 42px;
+}
+
+#home p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+#home a {
+    display: inline-block;
+    background-color: #c87941;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+#home a:hover {
+    background-color: #8b4513;
+}
+
+/* About */
+#about {
+    background-color: white;
+}
+
+#about p {
+    max-width: 700px;
+    margin: auto;
+}
+
+/* Menu */
+#menu {
+    background-color: #fffaf4;
+}
+
+#menu div {
+    display: inline-block;
+    width: 28%;
+    background-color: white;
+    margin: 15px 1%;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    vertical-align: top;
+}
+
+#menu h3 {
+    color: #8b4513;
+    margin-bottom: 10px;
+}
+
+#menu div p:last-child {
+    color: #c87941;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* Reservation Form */
+form {
+    max-width: 500px;
+    margin: 30px auto 0;
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: left;
+}
+
+form label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+form input,
+form select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+form input:focus,
+form select:focus {
+    outline: none;
+    border-color: #c87941;
+}
+
+/* Button */
+form button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 13px;
+    background-color: #8b4513;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+form button:hover {
+    background-color: #c87941;
+}
+
+/* Footer */
+footer {
+    background-color: #3b2418;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 5px;
+    }
+
+    #menu div {
+        width: 90%;
+        margin: 12px auto;
+        display: block;
+    }
+
+    #home h2 {
+        font-size: 30px;
+    }
+}
+        <p>© 2026 Le Délice Restaurant</p>
+    </footer>
+
+</body>
+</html>
